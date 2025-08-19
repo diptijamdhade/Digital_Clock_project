@@ -1,0 +1,30 @@
+# app.py
+# Main entry point for the DigitalClockApp project
+
+import os
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from frontend import DigitalClockGUI
+
+# ------------------------------------------------------------
+# STATIC FOLDER HANDLING
+# ------------------------------------------------------------
+# Automatically resolve static folder relative to this file
+static_dir = Path(__file__).parent / "static"
+
+# Create the directory if it does not exist
+if not static_dir.exists():
+    static_dir.mkdir(parents=True, exist_ok=True)
+
+# NOTE:  If you are not using FastAPI/Starlette for this clock project,
+# you can remove the 'app' mounting code below.
+# If you do need static files mounted, make sure your FastAPI app exists as `app = FastAPI()`
+# and then use:
+#   app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+#
+# If you are only running the Tkinter GUI, you don't need this part at all.
+# ------------------------------------------------------------
+
+if __name__ == "__main__":
+    # Start the Tkinter Digital Clock GUI
+    DigitalClockGUI()
